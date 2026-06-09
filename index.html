@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>John Angelo Aguilar — Virtual Assistant & Multimedia Practitioner</title>
+  <meta name="description" content="Virtual Assistant and Multimedia Practitioner based in Quezon City, Philippines. Skilled in customer support, content moderation, graphic design, and digital tools." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      /* ── PALETTE: Blue · White · Gray ── */
+      --bg:        #06101f;
+      --bg-card:   #0b1628;
+      --bg-raised: #0f1e38;
+
+      --blue:      #3b82f6;   /* primary accent */
+      --blue-lt:   #93c5fd;   /* lighter blue   */
+      --blue-dim:  #1d4ed8;   /* deeper blue    */
+      --white:     #f0f6ff;   /* near-white text */
+      --gray:      #7f8fa8;   /* muted body text */
+      --gray-lt:   #c4d3e8;   /* light gray      */
+      --silver:    #dce7f5;   /* almost-white    */
+
+      --border:    rgba(59,130,246,.18);
+      --glow:      rgba(59,130,246,.20);
+      --glow-soft: rgba(59,130,246,.10);
+
+      --font-d: 'Playfair Display', Georgia, serif;
+      --font-b: 'Inter', sans-serif;
+      --font-m: 'DM Mono', monospace;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --r: 12px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-b); background: var(--bg); color: var(--white); line-height: 1.7; overflow-x: hidden; }
+    img  { max-width: 100%; display: block; }
+    a    { color: inherit; text-decoration: none; }
+    ul   { list-style: none; }
+
+    /* ── UTILS ── */
+    .container { width: min(1120px, 92%); margin: 0 auto; }
+    .sec-label { font-family: var(--font-m); font-size: .75rem; letter-spacing: .18em; text-transform: uppercase; color: var(--blue-lt); margin-bottom: .75rem; }
+    .sec-title { font-family: var(--font-d); font-size: clamp(2rem, 4vw, 2.75rem); font-weight: 700; line-height: 1.2; margin-bottom: 1.25rem; }
+    .sec-sub   { color: var(--gray); max-width: 520px; line-height: 1.8; }
+    .hi        { color: var(--blue-lt); }
+    .hi-r      { color: var(--gray-lt); }
+    .divider   { height: 1px; background: linear-gradient(to right, transparent, var(--border), transparent); }
+
+    .btn { display: inline-flex; align-items: center; gap: .5rem; padding: .75rem 1.75rem; border-radius: 8px; font-family: var(--font-b); font-size: .9rem; font-weight: 500; cursor: pointer; transition: transform .2s var(--ease), box-shadow .2s; border: none; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-p  { background: var(--blue); color: #ffffff; box-shadow: 0 0 28px rgba(59,130,246,.40); }
+    .btn-p:hover { background: #4f94f8; box-shadow: 0 0 44px rgba(59,130,246,.60); }
+    .btn-g  { background: transparent; color: var(--white); border: 1px solid var(--border); }
+    .btn-g:hover { border-color: var(--blue); color: var(--blue-lt); }
+
+    /* ── NAV ── */
+    nav { position: fixed; inset: 0 0 auto; z-index: 100; padding: 1.25rem 0; transition: background .3s, border-color .3s; }
+    nav.scrolled { background: rgba(6,16,31,.90); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; }
+    .nav-logo { font-family: var(--font-d); font-size: 1.3rem; font-weight: 700; color: var(--white); }
+    .nav-logo span { color: var(--blue-lt); }
+    .nav-links { display: flex; align-items: center; gap: 2rem; font-size: .875rem; font-weight: 500; color: var(--gray); }
+    .nav-links a:hover { color: var(--white); }
+    .nav-links .nav-cta { padding: .5rem 1.25rem; border: 1px solid var(--blue); border-radius: 6px; color: var(--blue-lt); transition: background .2s, color .2s; }
+    .nav-links .nav-cta:hover { background: var(--blue); color: #fff; }
+    .nav-ham { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; }
+    .nav-ham span { display: block; width: 22px; height: 2px; background: var(--white); border-radius: 2px; }
+    .mob-nav { display: none; position: fixed; inset: 0; background: rgba(6,16,31,.97); backdrop-filter: blur(20px); z-index: 99; flex-direction: column; align-items: center; justify-content: center; gap: 2rem; }
+    .mob-nav.open { display: flex; }
+    .mob-nav a { font-family: var(--font-d); font-size: 2rem; font-weight: 700; color: var(--gray); transition: color .2s; }
+    .mob-nav a:hover { color: var(--blue-lt); }
+
+    /* ── HERO ── */
+    #hero { position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 7rem 0 4rem; overflow: hidden; }
+
+    /* Subtle grid pattern overlay */
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(59,130,246,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(59,130,246,.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+    }
+
+    .orb { position: absolute; border-radius: 50%; filter: blur(90px); opacity: .5; pointer-events: none; }
+    .orb-1 { width: 650px; height: 650px; background: rgba(37,99,235,.22);  top: -15%; left: -18%; }
+    .orb-2 { width: 550px; height: 550px; background: rgba(59,130,246,.14); bottom: -8%; right: -12%; }
+    .orb-3 { width: 320px; height: 320px; background: rgba(96,165,250,.10); top: 40%; left: 50%; transform: translateX(-50%); }
+
+    .hero-brow { display: flex; align-items: center; gap: .5rem; margin-bottom: 1.5rem; }
+    .avail-dot { width: 8px; height: 8px; border-radius: 50%; background: #4cdb7e; box-shadow: 0 0 8px #4cdb7e; animation: pulse 2s ease-in-out infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.6;transform:scale(1.3)} }
+    .avail-txt { font-family: var(--font-m); font-size: .75rem; letter-spacing: .1em; color: #4cdb7e; }
+
+    .hero-name {
+      font-family: var(--font-d);
+      font-size: clamp(3.5rem, 9vw, 7.5rem);
+      font-weight: 700;
+      letter-spacing: -.02em;
+      line-height: 1;
+      margin-bottom: .5rem;
+      background: linear-gradient(135deg, #f0f6ff 25%, #93c5fd 60%, #3b82f6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-title { font-family: var(--font-d); font-style: italic; font-size: clamp(1.1rem, 2.5vw, 1.5rem); color: var(--gray); margin-bottom: 1.75rem; letter-spacing: .02em; }
+    .hero-desc  { max-width: 520px; color: var(--gray); font-size: 1.05rem; line-height: 1.8; margin-bottom: 2.5rem; }
+    .hero-ctas  { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+
+    .hero-scroll { position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: .5rem; }
+    .hero-scroll span { font-family: var(--font-m); font-size: .7rem; letter-spacing: .15em; color: var(--gray); text-transform: uppercase; }
+    .scroll-line { width: 1px; height: 40px; background: linear-gradient(to bottom, var(--blue-lt), transparent); animation: sline 2s ease-in-out infinite; }
+    @keyframes sline { 0%{opacity:1;transform:scaleY(1);transform-origin:top} 100%{opacity:0;transform:scaleY(0);transform-origin:top} }
+
+    /* ── ABOUT ── */
+    #about { padding: 7rem 0; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 4rem; align-items: center; }
+    .about-photo-wrap { position: relative; }
+    .about-photo { width: 100%; aspect-ratio: 4/5; border-radius: 16px; background: var(--bg-raised); border: 1px solid var(--border); overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .75rem; }
+    .photo-icon { width: 90px; height: 90px; border-radius: 50%; background: var(--bg-card); border: 2px dashed rgba(59,130,246,.3); display: flex; align-items: center; justify-content: center; color: var(--gray); font-size: 2.25rem; }
+    .photo-hint { font-family: var(--font-m); font-size: .73rem; color: var(--gray); letter-spacing: .1em; text-align: center; padding: 0 1.5rem; }
+    .about-accent { position: absolute; bottom: -12px; right: -12px; width: 120px; height: 120px; border: 2px solid var(--blue); border-radius: 12px; opacity: .25; pointer-events: none; }
+    .about-text { display: flex; flex-direction: column; gap: 1.25rem; }
+    .about-text p { color: var(--gray); line-height: 1.85; }
+    .about-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: .5rem; }
+    .stat-card { padding: 1.25rem; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--r); text-align: center; }
+    .stat-num  { font-family: var(--font-d); font-size: 2rem; font-weight: 700; color: var(--blue-lt); display: block; }
+    .stat-desc { font-size: .8rem; color: var(--gray); margin-top: .25rem; }
+
+    /* ── EXPERIENCE ── */
+    #experience { padding: 7rem 0; }
+    .exp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 3rem; }
+    .exp-card {
+      padding: 1.75rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      display: flex; flex-direction: column; gap: .85rem;
+      transition: border-color .3s, transform .3s var(--ease);
+      position: relative; overflow: hidden;
+    }
+    .exp-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(59,130,246,.08), transparent 60%);
+      opacity: 0;
+      transition: opacity .3s;
+    }
+    .exp-card:hover { border-color: var(--blue); transform: translateY(-4px); }
+    .exp-card:hover::before { opacity: 1; }
+    .exp-period  { font-family: var(--font-m); font-size: .72rem; letter-spacing: .1em; color: var(--blue-lt); text-transform: uppercase; }
+    .exp-role    { font-family: var(--font-d); font-size: 1.15rem; font-weight: 600; }
+    .exp-company { font-size: .88rem; color: var(--gray-lt); margin-top: -.4rem; }
+    .exp-bullets { display: flex; flex-direction: column; gap: .45rem; margin-top: .25rem; }
+    .exp-bullets li { font-size: .855rem; color: var(--gray); display: flex; align-items: flex-start; gap: .5rem; line-height: 1.6; }
+    .exp-bullets li::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--blue); flex-shrink: 0; margin-top: .55rem; }
+    .edu-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2.5rem; }
+    .edu-card { padding: 1.5rem; background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; }
+    .edu-period { font-family: var(--font-m); font-size: .72rem; letter-spacing: .1em; color: var(--gray-lt); text-transform: uppercase; margin-bottom: .5rem; }
+    .edu-degree { font-family: var(--font-d); font-size: 1.05rem; font-weight: 600; margin-bottom: .2rem; }
+    .edu-school { font-size: .85rem; color: var(--gray); }
+
+    /* ── SERVICES ── */
+    #services { padding: 7rem 0; }
+    .svc-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3rem; flex-wrap: wrap; gap: 1.5rem; }
+    .svc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .svc-card {
+      padding: 2rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      display: flex; flex-direction: column; gap: 1rem;
+      transition: border-color .3s, transform .3s var(--ease);
+      position: relative; overflow: hidden;
+    }
+    .svc-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(59,130,246,.09), transparent 60%);
+      opacity: 0;
+      transition: opacity .3s;
+    }
+    .svc-card:hover { border-color: var(--blue); transform: translateY(-4px); }
+    .svc-card:hover::before { opacity: 1; }
+    .svc-icon  { width: 52px; height: 52px; border-radius: 12px; background: rgba(59,130,246,.14); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
+    .svc-title { font-family: var(--font-d); font-size: 1.2rem; font-weight: 600; }
+    .svc-desc  { font-size: .88rem; color: var(--gray); line-height: 1.75; }
+    .svc-list  { display: flex; flex-direction: column; gap: .5rem; margin-top: .25rem; }
+    .svc-list li { font-size: .835rem; color: var(--gray); display: flex; align-items: center; gap: .5rem; }
+    .svc-list li::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--blue); flex-shrink: 0; }
+
+    /* ── SKILLS ── */
+    #skills { padding: 7rem 0; }
+    .skills-layout { display: grid; grid-template-columns: 1fr 1.6fr; gap: 4rem; align-items: start; }
+    .skills-cats { display: flex; flex-direction: column; gap: 2rem; }
+    .skill-cat-lbl { font-family: var(--font-m); font-size: .73rem; letter-spacing: .12em; color: var(--gray-lt); text-transform: uppercase; margin-bottom: .75rem; }
+    .skill-pills { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .pill {
+      padding: .45rem 1rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      font-size: .82rem; color: var(--gray);
+      transition: border-color .2s, color .2s, background .2s;
+      cursor: default;
+    }
+    .pill:hover { border-color: var(--blue); color: var(--blue-lt); background: rgba(59,130,246,.08); }
+    .cert-list { display: flex; flex-direction: column; gap: .85rem; margin-top: .5rem; }
+    .cert-item {
+      display: flex; align-items: flex-start; gap: .85rem;
+      padding: 1rem 1.25rem;
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--r);
+      transition: border-color .2s;
+    }
+    .cert-item:hover { border-color: rgba(59,130,246,.4); }
+    .cert-icon   { font-size: 1.1rem; flex-shrink: 0; margin-top: .1rem; }
+    .cert-name   { font-size: .88rem; font-weight: 500; color: var(--white); }
+    .cert-issuer { font-size: .77rem; color: var(--gray); margin-top: .15rem; }
+
+    /* ── PORTFOLIO ── */
+    #portfolio { padding: 7rem 0; }
+    .port-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3rem; flex-wrap: wrap; gap: 1.5rem; }
+    .port-filter { display: flex; gap: .5rem; flex-wrap: wrap; }
+    .f-btn { padding: .4rem 1rem; background: transparent; border: 1px solid var(--border); border-radius: 100px; font-size: .82rem; color: var(--gray); cursor: pointer; transition: all .2s; }
+    .f-btn.active, .f-btn:hover { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .port-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+    .p-item { border-radius: 16px; overflow: hidden; border: 1px solid var(--border); background: var(--bg-card); position: relative; aspect-ratio: 4/3; cursor: pointer; transition: transform .3s var(--ease), border-color .3s; }
+    .p-item:first-child { grid-row: span 2; aspect-ratio: auto; }
+    .p-item:hover { transform: scale(1.02); border-color: var(--blue); }
+    .p-bg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 3rem; }
+    .p-ov {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(6,16,31,.96) 0%, rgba(6,16,31,.3) 60%, transparent 100%);
+      opacity: 0; transition: opacity .3s;
+      display: flex; flex-direction: column; justify-content: flex-end; padding: 1.5rem;
+    }
+    .p-item:hover .p-ov { opacity: 1; }
+    .p-cat   { font-family: var(--font-m); font-size: .7rem; letter-spacing: .1em; color: var(--blue-lt); text-transform: uppercase; margin-bottom: .35rem; }
+    .p-title { font-family: var(--font-d); font-size: 1.1rem; font-weight: 600; color: var(--white); }
+
+    /* Portfolio card backgrounds — all blue/gray tones */
+    .bg1 { background: linear-gradient(135deg, #0d1f3d, #1a3a6b); }
+    .bg2 { background: linear-gradient(135deg, #0b1a2e, #0f2a4a); }
+    .bg3 { background: linear-gradient(135deg, #0e1c35, #132d56); }
+    .bg4 { background: linear-gradient(135deg, #131d2e, #1c2f4a); }
+    .bg5 { background: linear-gradient(135deg, #0a1828, #0d2440); }
+    .bg6 { background: linear-gradient(135deg, #0f1d38, #1b3063); }
+
+    /* ── TESTIMONIALS ── */
+    #testimonials { padding: 7rem 0; }
+    .testi-hd   { text-align: center; margin-bottom: 3rem; }
+    .testi-hd .sec-sub { margin: 0 auto; }
+    .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .t-card {
+      padding: 2rem;
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px;
+      display: flex; flex-direction: column; gap: 1.25rem;
+      transition: border-color .3s;
+    }
+    .t-card:hover { border-color: rgba(59,130,246,.4); }
+    .t-stars  { color: var(--gray-lt); letter-spacing: .15em; font-size: .85rem; }
+    .t-text   { color: var(--gray); font-size: .91rem; line-height: 1.8; flex: 1; }
+    .t-author { display: flex; align-items: center; gap: .75rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+    .t-av     { width: 40px; height: 40px; border-radius: 50%; background: var(--bg-raised); display: flex; align-items: center; justify-content: center; font-family: var(--font-d); font-weight: 700; font-size: .9rem; color: var(--blue-lt); flex-shrink: 0; border: 1px solid var(--border); }
+    .t-name   { font-weight: 500; font-size: .9rem; color: var(--white); }
+    .t-role   { font-size: .77rem; color: var(--gray); }
+
+    /* ── CONTACT ── */
+    #contact { padding: 7rem 0; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 4rem; align-items: start; }
+    .c-info { display: flex; flex-direction: column; gap: 2rem; }
+    .c-item { display: flex; align-items: flex-start; gap: 1rem; }
+    .c-icon { width: 44px; height: 44px; border-radius: 10px; background: rgba(59,130,246,.12); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0; }
+    .c-lbl  { font-size: .75rem; color: var(--gray); margin-bottom: .15rem; font-family: var(--font-m); letter-spacing: .06em; text-transform: uppercase; }
+    .c-val  { font-size: .94rem; color: var(--blue-lt); }
+    .c-val-plain { font-size: .94rem; color: var(--white); }
+    .soc-links { display: flex; gap: .75rem; flex-wrap: wrap; margin-top: .25rem; }
+    .soc-a { width: 40px; height: 40px; border-radius: 8px; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 1rem; color: var(--gray); transition: border-color .2s, color .2s, background .2s; }
+    .soc-a:hover { border-color: var(--blue); color: var(--blue-lt); background: rgba(59,130,246,.10); }
+
+    .c-form { display: flex; flex-direction: column; gap: 1.25rem; }
+    .f-row  { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .f-grp  { display: flex; flex-direction: column; gap: .5rem; }
+    .f-grp label { font-size: .78rem; color: var(--gray); font-family: var(--font-m); letter-spacing: .06em; text-transform: uppercase; }
+    .f-grp input, .f-grp textarea, .f-grp select {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: .75rem 1rem;
+      color: var(--white);
+      font-family: var(--font-b);
+      font-size: .9rem;
+      transition: border-color .2s;
+      outline: none;
+      resize: none;
+    }
+    .f-grp input:focus, .f-grp textarea:focus, .f-grp select:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(59,130,246,.10); }
+    .f-grp input::placeholder, .f-grp textarea::placeholder { color: var(--gray); opacity: .6; }
+    .f-grp textarea { min-height: 130px; }
+    .f-grp select option { background: #0b1628; }
+    .f-success { display: none; padding: 1rem 1.5rem; background: rgba(76,219,126,.08); border: 1px solid rgba(76,219,126,.25); border-radius: 8px; color: #4cdb7e; font-size: .88rem; }
+
+    /* ── FOOTER ── */
+    footer { border-top: 1px solid var(--border); padding: 2.5rem 0; }
+    .foot-in { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+    .foot-copy { font-size: .82rem; color: var(--gray); }
+    .foot-copy span { color: var(--blue-lt); }
+    .foot-top { font-family: var(--font-m); font-size: .75rem; letter-spacing: .1em; color: var(--gray); text-transform: uppercase; cursor: pointer; transition: color .2s; }
+    .foot-top:hover { color: var(--blue-lt); }
+
+    /* ── FADE-IN ── */
+    .fi { opacity: 0; transform: translateY(28px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+    .fi.vis { opacity: 1; transform: none; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      .svc-grid  { grid-template-columns: repeat(2, 1fr); }
+      .port-grid { grid-template-columns: repeat(2, 1fr); }
+      .p-item:first-child { grid-row: auto; }
+      .skills-layout { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-ham   { display: flex; }
+      .about-grid  { grid-template-columns: 1fr; }
+      .about-photo-wrap { max-width: 300px; margin: 0 auto; }
+      .svc-grid    { grid-template-columns: 1fr; }
+      .exp-grid    { grid-template-columns: 1fr; }
+      .edu-cards   { grid-template-columns: 1fr; }
+      .testi-grid  { grid-template-columns: 1fr; }
+      .port-grid   { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .f-row       { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .hero-ctas   { flex-direction: column; align-items: center; }
+      .about-stats { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="container nav-inner">
+    <a href="#hero" class="nav-logo">John<span>Angelo</span></a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#portfolio">Work</a></li>
+      <li><a href="#contact" class="nav-cta">Hire Me</a></li>
+    </ul>
+    <button class="nav-ham" id="ham" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mob-nav" id="mobNav">
+  <a href="#about"      onclick="closeNav()">About</a>
+  <a href="#experience" onclick="closeNav()">Experience</a>
+  <a href="#services"   onclick="closeNav()">Services</a>
+  <a href="#skills"     onclick="closeNav()">Skills</a>
+  <a href="#portfolio"  onclick="closeNav()">Work</a>
+  <a href="#contact"    onclick="closeNav()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="container" style="position:relative;z-index:1;">
+    <div class="hero-brow fi">
+      <div class="avail-dot"></div>
+      <span class="avail-txt">Available for Projects</span>
+    </div>
+    <h1 class="hero-name fi">John Angelo</h1>
+    <p class="hero-title fi">Virtual Assistant &amp; Multimedia Practitioner</p>
+    <p class="hero-desc fi">
+      Based in Quezon City, PH — I blend 3+ years of customer support excellence
+      with a growing multimedia skill set to help businesses run smoother and
+      communicate better online.
+    </p>
+    <div class="hero-ctas fi">
+      <a href="#portfolio" class="btn btn-p">View My Work ↓</a>
+      <a href="#contact"   class="btn btn-g">Get In Touch →</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-photo-wrap fi">
+        <div class="about-photo">
+          <div class="photo-icon">👤</div>
+          <span class="photo-hint">REPLACE WITH YOUR PHOTO<br>(remove these lines once added)</span>
+        </div>
+        <div class="about-accent"></div>
+      </div>
+      <div class="about-text fi">
+        <div class="sec-label">About Me</div>
+        <h2 class="sec-title">Organized. Creative.<br><span class="hi">Committed to results.</span></h2>
+        <p>Hi, I'm <strong style="color:var(--white)">John Angelo T. Aguilar</strong> — a Virtual Assistant and Multimedia Practitioner from Holy Spirit, Quezon City. With over three years of experience in customer support and operations, I've developed a sharp eye for detail, a passion for problem-solving, and a growing multimedia toolkit from my studies at UP Open University.</p>
+        <p>I'm currently pursuing my Bachelor of Arts in Multimedia Studies while actively helping clients with administrative tasks, content creation, and digital workflows. I thrive in remote environments and love bringing order to chaos so you can focus on what truly matters.</p>
+        <div class="about-stats">
+          <div class="stat-card">
+            <span class="stat-num">3+</span>
+            <span class="stat-desc">Years in Support &amp; Ops</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num">3</span>
+            <span class="stat-desc">Companies Served</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num">4</span>
+            <span class="stat-desc">Certifications</span>
+          </div>
+        </div>
+        <div style="margin-top:.5rem">
+          <a href="#contact" class="btn btn-p">Work With Me →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <div class="fi">
+      <div class="sec-label">My Journey</div>
+      <h2 class="sec-title">Experience &amp; <span class="hi">Education</span></h2>
+    </div>
+    <div class="exp-grid">
+      <div class="exp-card fi">
+        <span class="exp-period">Apr 2024 — Present</span>
+        <h3 class="exp-role">Teammate</h3>
+        <p class="exp-company">TaskUs</p>
+        <ul class="exp-bullets">
+          <li>Resolved billing and account-related issues via email and chat</li>
+          <li>Investigated discrepancies and collaborated with cross-functional teams</li>
+          <li>Performed content moderation based on platform guidelines</li>
+        </ul>
+      </div>
+      <div class="exp-card fi">
+        <span class="exp-period">Mar 2023 — Feb 2024</span>
+        <h3 class="exp-role">Executive Remote Proctor</h3>
+        <p class="exp-company">Datamatics Global Services Ltd.</p>
+        <ul class="exp-bullets">
+          <li>Assisted candidates with exam scheduling and appointment setting</li>
+          <li>Verified credentials and ensured regulatory compliance</li>
+          <li>Provided real-time proctoring support during examinations</li>
+        </ul>
+      </div>
+      <div class="exp-card fi">
+        <span class="exp-period">Sep 2022 — Feb 2023</span>
+        <h3 class="exp-role">Customer Care Representative</h3>
+        <p class="exp-company">Alta Resources Philippines</p>
+        <ul class="exp-bullets">
+          <li>Assisted customers with orders and inquiries via phone</li>
+          <li>Updated order status and tracked shipment information</li>
+          <li>Processed returns, refunds, and product exchanges</li>
+        </ul>
+      </div>
+      <div class="exp-card fi" style="background:var(--bg-raised);border-color:rgba(148,194,253,.18);">
+        <span class="exp-period" style="color:var(--gray-lt);">Languages</span>
+        <h3 class="exp-role" style="font-size:1rem;color:var(--gray);">English &amp; Filipino</h3>
+        <div style="height:.5rem"></div>
+        <span class="exp-period" style="color:var(--gray-lt);">Awards</span>
+        <ul class="exp-bullets">
+          <li>With Honors — HSNHS (2019)</li>
+          <li>Silver Medal Leadership Award — HSNHS (2019)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="fi" style="margin-top:3rem;">
+      <div class="sec-label">Education</div>
+    </div>
+    <div class="edu-cards fi">
+      <div class="edu-card">
+        <div class="edu-period">Sep 2023 — Feb 2026</div>
+        <h3 class="edu-degree">Bachelor of Arts in Multimedia Studies</h3>
+        <p class="edu-school">University of the Philippines – Open University</p>
+      </div>
+      <div class="edu-card">
+        <div class="edu-period">Jun 2019 — Sep 2021</div>
+        <h3 class="edu-degree">Humanities and Social Sciences</h3>
+        <p class="edu-school">Our Lady of Fatima University</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="svc-header">
+      <div class="fi">
+        <div class="sec-label">What I Offer</div>
+        <h2 class="sec-title">Services built around<br><span class="hi">your needs.</span></h2>
+      </div>
+      <p class="sec-sub fi">From inbox management to polished digital content — I handle the details so you can lead with confidence.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc-card fi">
+        <div class="svc-icon">🗂️</div>
+        <h3 class="svc-title">Virtual Assistant Support</h3>
+        <p class="svc-desc">Reliable, detail-driven administrative support to keep your day and business running smoothly.</p>
+        <ul class="svc-list">
+          <li>Email &amp; calendar management</li>
+          <li>Data entry &amp; file organization</li>
+          <li>Customer inquiry handling</li>
+          <li>Scheduling &amp; follow-ups</li>
+          <li>Research &amp; documentation</li>
+        </ul>
+      </div>
+      <div class="svc-card fi">
+        <div class="svc-icon">🛡️</div>
+        <h3 class="svc-title">Customer Support &amp; Moderation</h3>
+        <p class="svc-desc">Proven support expertise across billing, compliance, and content — keeping your users and platform safe.</p>
+        <ul class="svc-list">
+          <li>Email &amp; chat support (Zendesk)</li>
+          <li>Billing &amp; account resolution</li>
+          <li>Content moderation</li>
+          <li>Compliance &amp; credential verification</li>
+          <li>Discrepancy investigation</li>
+        </ul>
+      </div>
+      <div class="svc-card fi">
+        <div class="svc-icon">🎨</div>
+        <h3 class="svc-title">Multimedia &amp; Creative</h3>
+        <p class="svc-desc">Visual content and digital assets that communicate your brand clearly and professionally.</p>
+        <ul class="svc-list">
+          <li>Graphic design (Canva / basic tools)</li>
+          <li>Social media content creation</li>
+          <li>Presentation &amp; slide design</li>
+          <li>AI-assisted content workflows</li>
+          <li>Basic photo &amp; document editing</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="fi">
+      <div class="sec-label">Tools &amp; Expertise</div>
+      <h2 class="sec-title">What I bring<br><span class="hi">to the table.</span></h2>
+    </div>
+    <div class="skills-layout" style="margin-top:3rem">
+      <div class="skills-cats fi">
+        <div>
+          <p class="skill-cat-lbl">Support &amp; Admin Tools</p>
+          <div class="skill-pills">
+            <span class="pill">Zendesk</span>
+            <span class="pill">Google Workspace</span>
+            <span class="pill">Microsoft Office 365</span>
+            <span class="pill">Email &amp; Chat Support</span>
+            <span class="pill">Data Entry</span>
+          </div>
+        </div>
+        <div>
+          <p class="skill-cat-lbl">Design &amp; Multimedia</p>
+          <div class="skill-pills">
+            <span class="pill">Canva</span>
+            <span class="pill">Basic Graphic Design</span>
+            <span class="pill">AI Tools Proficiency</span>
+            <span class="pill">Content Creation</span>
+            <span class="pill">Presentation Design</span>
+          </div>
+        </div>
+        <div>
+          <p class="skill-cat-lbl">Soft Skills</p>
+          <div class="skill-pills">
+            <span class="pill">Content Moderation</span>
+            <span class="pill">Customer Satisfaction</span>
+            <span class="pill">Attention to Detail</span>
+            <span class="pill">Cross-team Collaboration</span>
+            <span class="pill">Problem Solving</span>
+          </div>
+        </div>
+      </div>
+      <div class="fi">
+        <div class="sec-label" style="margin-bottom:1.25rem;">Certifications</div>
+        <div class="cert-list">
+          <div class="cert-item">
+            <span class="cert-icon">🏅</span>
+            <div>
+              <div class="cert-name">Learning Lean Six Sigma: White Belt</div>
+              <div class="cert-issuer">Alison · 2023</div>
+            </div>
+          </div>
+          <div class="cert-item">
+            <span class="cert-icon">🏅</span>
+            <div>
+              <div class="cert-name">Effective Customer Service Skills</div>
+              <div class="cert-issuer">Alison · 2023</div>
+            </div>
+          </div>
+          <div class="cert-item">
+            <span class="cert-icon">🏅</span>
+            <div>
+              <div class="cert-name">Diploma in Mental Health</div>
+              <div class="cert-issuer">Alison · 2023</div>
+            </div>
+          </div>
+          <div class="cert-item">
+            <span class="cert-icon">🏅</span>
+            <div>
+              <div class="cert-name">Diploma in Human Resources</div>
+              <div class="cert-issuer">Alison · 2023</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="container">
+    <div class="port-header">
+      <div class="fi">
+        <div class="sec-label">Selected Work</div>
+        <h2 class="sec-title">Projects I'm proud of.</h2>
+      </div>
+      <div class="port-filter fi">
+        <button class="f-btn active" onclick="filterPort('all',this)">All</button>
+        <button class="f-btn" onclick="filterPort('design',this)">Design</button>
+        <button class="f-btn" onclick="filterPort('admin',this)">Admin / VA</button>
+        <button class="f-btn" onclick="filterPort('content',this)">Content</button>
+      </div>
+    </div>
+    <div class="port-grid" id="portGrid">
+      <div class="p-item fi" data-cat="design">
+        <div class="p-bg bg1">🎨</div>
+        <div class="p-ov"><span class="p-cat">Graphic Design</span><span class="p-title">Social Media Graphics Pack</span></div>
+      </div>
+      <div class="p-item fi" data-cat="admin">
+        <div class="p-bg bg2">📋</div>
+        <div class="p-ov"><span class="p-cat">Admin Support</span><span class="p-title">Client Operations Setup</span></div>
+      </div>
+      <div class="p-item fi" data-cat="content">
+        <div class="p-bg bg3">📱</div>
+        <div class="p-ov"><span class="p-cat">Content Creation</span><span class="p-title">Brand Content Calendar</span></div>
+      </div>
+      <div class="p-item fi" data-cat="admin">
+        <div class="p-bg bg4">📊</div>
+        <div class="p-ov"><span class="p-cat">Presentation</span><span class="p-title">Business Pitch Deck</span></div>
+      </div>
+      <div class="p-item fi" data-cat="content">
+        <div class="p-bg bg5">✍️</div>
+        <div class="p-ov"><span class="p-cat">Copywriting</span><span class="p-title">Email Campaign Copy</span></div>
+      </div>
+      <div class="p-item fi" data-cat="design">
+        <div class="p-bg bg6">🖼️</div>
+        <div class="p-ov"><span class="p-cat">Visual Design</span><span class="p-title">Canva Brand Templates</span></div>
+      </div>
+    </div>
+    <p style="text-align:center;color:var(--gray);font-size:.82rem;margin-top:1.5rem;font-family:var(--font-m);letter-spacing:.06em;">
+      💡 Replace placeholder cards above with screenshots of your actual work
+    </p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="container">
+    <div class="testi-hd fi">
+      <div class="sec-label" style="text-align:center">Client Reviews</div>
+      <h2 class="sec-title">What clients say.</h2>
+      <p class="sec-sub">Real words from people I've had the pleasure of supporting.</p>
+    </div>
+    <div class="testi-grid">
+      <div class="t-card fi">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-text">"John Angelo is incredibly reliable. He kept our inbox spotless, responded to clients on time, and never missed a beat. Our team runs so much better with his support."</p>
+        <div class="t-author">
+          <div class="t-av">CM</div>
+          <div>
+            <div class="t-name">Client Name</div>
+            <div class="t-role">Business Owner — Replace with a real testimonial</div>
+          </div>
+        </div>
+      </div>
+      <div class="t-card fi">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-text">"He has a great eye for detail and catches things most people miss. His ability to handle multiple tasks without dropping any of them was a huge relief for our startup."</p>
+        <div class="t-author">
+          <div class="t-av">JD</div>
+          <div>
+            <div class="t-name">Client Name</div>
+            <div class="t-role">Startup Founder — Replace with a real testimonial</div>
+          </div>
+        </div>
+      </div>
+      <div class="t-card fi">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-text">"Working with John Angelo was smooth from day one. He understood the brief quickly, produced clean Canva graphics, and communicated proactively throughout."</p>
+        <div class="t-author">
+          <div class="t-av">AP</div>
+          <div>
+            <div class="t-name">Client Name</div>
+            <div class="t-role">Content Creator — Replace with a real testimonial</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="c-info fi">
+        <div>
+          <div class="sec-label">Let's Connect</div>
+          <h2 class="sec-title">Ready to work<br><span class="hi">together?</span></h2>
+          <p class="sec-sub">I'm currently open to new clients and projects. Let's talk about how I can support your business.</p>
+        </div>
+        <div class="c-item">
+          <div class="c-icon">📧</div>
+          <div>
+            <div class="c-lbl">Email</div>
+            <a href="mailto:aguilarjohnangelo0@gmail.com" class="c-val">aguilarjohnangelo0@gmail.com</a>
+          </div>
+        </div>
+        <div class="c-item">
+          <div class="c-icon">📍</div>
+          <div>
+            <div class="c-lbl">Location</div>
+            <span class="c-val-plain">Holy Spirit, Quezon City, PH</span>
+          </div>
+        </div>
+        <div class="c-item">
+          <div class="c-icon">🌐</div>
+          <div>
+            <div class="c-lbl">Languages</div>
+            <span class="c-val-plain">English &amp; Filipino</span>
+          </div>
+        </div>
+        <div class="c-item">
+          <div class="c-icon">💼</div>
+          <div>
+            <div class="c-lbl">Open To</div>
+            <span class="c-val">Remote VA · Freelance · Part-time</span>
+          </div>
+        </div>
+        <div>
+          <div class="sec-label" style="margin-bottom:.75rem">Find Me On</div>
+          <div class="soc-links">
+            <a href="#" class="soc-a" title="LinkedIn">💼</a>
+            <a href="#" class="soc-a" title="Instagram">📸</a>
+            <a href="#" class="soc-a" title="Facebook">📘</a>
+            <a href="#" class="soc-a" title="Upwork">🔗</a>
+            <a href="#" class="soc-a" title="OnlineJobs.ph">🇵🇭</a>
+          </div>
+        </div>
+      </div>
+      <div class="fi">
+        <div class="c-form">
+          <div class="f-row">
+            <div class="f-grp">
+              <label for="fn">First Name</label>
+              <input type="text" id="fn" placeholder="Jane" />
+            </div>
+            <div class="f-grp">
+              <label for="ln">Last Name</label>
+              <input type="text" id="ln" placeholder="Doe" />
+            </div>
+          </div>
+          <div class="f-grp">
+            <label for="em">Email Address</label>
+            <input type="email" id="em" placeholder="jane@example.com" />
+          </div>
+          <div class="f-grp">
+            <label for="svc">Service Interested In</label>
+            <select id="svc">
+              <option value="">— Select a Service —</option>
+              <option>Virtual Assistant Support</option>
+              <option>Customer Support / Moderation</option>
+              <option>Graphic Design</option>
+              <option>Content Creation</option>
+              <option>Presentation Design</option>
+              <option>Full VA Package</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="f-grp">
+            <label for="msg">Your Message</label>
+            <textarea id="msg" placeholder="Tell me about your project or what you need help with…"></textarea>
+          </div>
+          <div class="f-success" id="fSuccess">✓ Message sent! I'll get back to you within 24 hours.</div>
+          <button type="button" class="btn btn-p" onclick="handleSend()" style="width:100%;justify-content:center;">
+            Send Message →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container foot-in">
+    <p class="foot-copy">&copy; 2025 John Angelo T. Aguilar — Made with <span>♥</span> in Quezon City, PH</p>
+    <span class="foot-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">Back to Top ↑</span>
+  </div>
+</footer>
+
+<script>
+  const nav = document.getElementById('navbar');
+  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 40));
+
+  document.getElementById('ham').addEventListener('click', () =>
+    document.getElementById('mobNav').classList.toggle('open'));
+  function closeNav() { document.getElementById('mobNav').classList.remove('open'); }
+
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const siblings = [...e.target.parentElement.querySelectorAll('.fi')];
+      const i = siblings.indexOf(e.target);
+      e.target.style.transitionDelay = `${i * 75}ms`;
+      e.target.classList.add('vis');
+      obs.unobserve(e.target);
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+  document.querySelectorAll('.fi').forEach(el => obs.observe(el));
+
+  function filterPort(cat, btn) {
+    document.querySelectorAll('.f-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.p-item').forEach(el => {
+      el.style.display = (cat === 'all' || el.dataset.cat === cat) ? '' : 'none';
+    });
+  }
+
+  function handleSend() {
+    const fn  = document.getElementById('fn').value.trim();
+    const em  = document.getElementById('em').value.trim();
+    const msg = document.getElementById('msg').value.trim();
+    if (!fn || !em || !msg) { alert('Please fill in your name, email, and message.'); return; }
+    document.getElementById('fSuccess').style.display = 'block';
+    ['fn','ln','em','msg'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('svc').value = '';
+  }
+
+  document.addEventListener('mousemove', e => {
+    const x = (e.clientX / innerWidth  - .5) * 20;
+    const y = (e.clientY / innerHeight - .5) * 20;
+    document.querySelectorAll('.orb').forEach((o, i) => {
+      const f = (i + 1) * .5;
+      o.style.transform = `translate(${x*f}px,${y*f}px)`;
+    });
+  });
+</script>
+</body>
+</html>
